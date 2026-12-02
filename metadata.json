@@ -1,0 +1,6 @@
+{
+  "name": "Super Spaghettio",
+  "description": "A GitHub Pages compatible 2D Mario-style platformer built with Phaser.js featuring Super Spaghettio, a Tomato Sauce invincibility power-up, and a shareable level editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
