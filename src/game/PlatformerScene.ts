@@ -838,9 +838,9 @@ export class PlatformerScene extends Phaser.Scene {
       this.virtualControls.sprint;
 
     const jumpJustPressed =
-      Phaser.Input.Keyboard.JustDown(this.cursors.up) ||
-      Phaser.Input.Keyboard.JustDown(this.keyW) ||
-      Phaser.Input.Keyboard.JustDown(this.keySpace) ||
+      (this.cursors?.up ? Phaser.Input.Keyboard.JustDown(this.cursors.up) : false) ||
+      (this.keyW ? Phaser.Input.Keyboard.JustDown(this.keyW) : false) ||
+      (this.keySpace ? Phaser.Input.Keyboard.JustDown(this.keySpace) : false) ||
       (this.virtualControls.jump && !this.prevVirtualJump);
 
     const jumpHeld =

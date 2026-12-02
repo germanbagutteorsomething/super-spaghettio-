@@ -25,5 +25,22 @@
   <body class="bg-[#111521] text-slate-100 antialiased selection:bg-red-500/30 selection:text-red-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('load', function () {
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        var root = document.getElementById('root');
+        if (!rawEntry || (root && root.children.length > 0)) return;
+        setTimeout(function () {
+          if (root && root.children.length > 0) return;
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace('./docs/' + window.location.hash);
+              }
+            })
+            .catch(function () {});
+        }, 600);
+      });
+    </script>
   </body>
 </html>
